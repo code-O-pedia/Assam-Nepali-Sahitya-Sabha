@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assam Nepali Sahitya Sabha — Apex Literary Organization</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Karla:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --forest: #0d2b1a;
+            --forest-mid: #1a3d2b;
+            --forest-light: #2d6b47;
+            --leaf: #4a9b6a;
+            --gold: #c9a84c;
+            --gold-light: #e8d08a;
+            --cream: #faf7f0;
+            --parchment: #f2ead8;
+            --ink: #1a1208;
+            --mist: rgba(255, 255, 255, 0.07);
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ===== NOISE OVERLAY ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1000;
+            opacity: .4;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 500;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+        }
+
+        nav.scrolled {
+            background: rgba(13, 43, 26, .92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 0 rgba(201, 168, 76, .2);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none
+        }
+
+        .logo-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: rgba(201, 168, 76, .1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: .5px;
+        }
+
+        .logo-name {
+            font-family: 'Cormorant Garamond', serif;
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        .logo-name strong {
+            display: block;
+            font-size: 16px;
+            font-weight: 600
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, .75);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+            position: relative;
+            transition: color .3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1)
+        }
+
+        .nav-links a.active {
+            color: #fff
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 9px 22px;
+            border-radius: 2px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Karla', sans-serif;
+            font-weight: 500;
+            transition: background .3s, color .3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--forest)
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 40%, rgba(45, 107, 71, .5), transparent),
+                radial-gradient(ellipse 60% 80% at 80% 80%, rgba(13, 43, 26, .8), transparent),
+                linear-gradient(160deg, #0a1f12 0%, #0d2b1a 40%, #122e1e 70%, #0a1a10 100%);
+            z-index: 0;
+        }
+
+        /* Animated floating bokeh circles */
+        .bokeh {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden
+        }
+
+        .bokeh span {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 168, 76, .15), transparent 70%);
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            90% {
+                opacity: .5
+            }
+
+            100% {
+                transform: translateY(-20vh) scale(1.2);
+                opacity: 0
+            }
+        }
+
+        .hero-grid-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background-image:
+                linear-gradient(rgba(201, 168, 76, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, .04) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 24px;
+            animation: heroIn 1.4s cubic-bezier(.23, 1, .32, 1) both;
+        }
+
+        @keyframes heroIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hero-tagline {
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            font-family: 'Karla', sans-serif;
+            font-weight: 500;
+            animation: heroIn 1.4s .2s both;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(44px, 8vw, 96px);
+            font-weight: 900;
+            color: #fff;
+            line-height: .95;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            animation: heroIn 1.4s .3s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+            display: block;
+            font-size: .65em;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px, 2.5vw, 22px);
+            color: rgba(255, 255, 255, .6);
+            font-style: italic;
+            margin: 28px auto 48px;
+            max-width: 520px;
+            line-height: 1.7;
+            animation: heroIn 1.4s .5s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: heroIn 1.4s .7s both;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--forest);
+            border: none;
+            padding: 14px 36px;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+            transition: background .3s, transform .2s;
+            font-family: 'Karla', sans-serif;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px)
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: rgba(255, 255, 255, .8);
+            border: 1px solid rgba(255, 255, 255, .3);
+            padding: 14px 36px;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: border-color .3s, color .3s;
+            font-family: 'Karla', sans-serif;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: heroIn 1.4s 1s both;
+        }
+
+        .hero-scroll span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, .4);
+            text-transform: uppercase
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: .3;
+                transform: scaleY(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1.2)
+            }
+        }
+
+        /* Diagonal stripe bottom */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--cream);
+            clip-path: polygon(0 100%, 100% 0%, 100% 100%);
+            z-index: 10;
+        }
+
+        /* ===== SECTION COMMONS ===== */
+        .section {
+            padding: 100px 48px
+        }
+
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--leaf);
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--leaf)
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -1px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--forest-mid)
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: var(--cream)
+        }
+
+        .about-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative
+        }
+
+        .about-img-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(145deg, var(--forest) 0%, var(--forest-mid) 60%, var(--forest-light) 100%);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-img-inner {
+            position: absolute;
+            inset: 20px;
+            border: 1px solid rgba(201, 168, 76, .3);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .about-img-inner .big-initial {
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            font-weight: 900;
+            color: rgba(201, 168, 76, .15);
+            line-height: 1;
+        }
+
+        .about-img-inner p {
+            color: rgba(255, 255, 255, .4);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase
+        }
+
+        .about-year-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 8px 32px rgba(201, 168, 76, .4);
+        }
+
+        .about-year-badge .yr {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--forest);
+            line-height: 1
+        }
+
+        .about-year-badge .est {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--forest);
+            font-family: 'Karla', sans-serif;
+            font-weight: 700
+        }
+
+        .about-content {}
+
+        .about-content p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            line-height: 1.8;
+            color: #3a3020;
+            margin-bottom: 20px;
+        }
+
+        .about-content p strong {
+            color: var(--forest);
+            font-weight: 600
+        }
+
+        .about-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .meta-item {
+            border-left: 2px solid var(--gold);
+            padding-left: 16px
+        }
+
+        .meta-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--forest);
+        }
+
+        .meta-item .lbl {
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 1.5px;
+            text-transform: uppercase
+        }
+
+        /* ===== MISSION SECTION ===== */
+        .mission {
+            background: var(--forest);
+            position: relative;
+            overflow: hidden;
+            padding: 120px 48px;
+        }
+
+        .mission::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 30% 50%, rgba(74, 155, 106, .12), transparent);
+        }
+
+        .mission-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2
+        }
+
+        .mission .section-label {
+            justify-content: center
+        }
+
+        .mission .section-label::before {
+            display: none
+        }
+
+        .mission .section-title {
+            color: #fff
+        }
+
+        .mission .section-title em {
+            color: var(--gold)
+        }
+
+        .mission-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 3vw, 34px);
+            color: rgba(255, 255, 255, .8);
+            font-style: italic;
+            line-height: 1.7;
+            margin: 40px auto;
+            max-width: 700px;
+            padding: 0 32px;
+            position: relative;
+        }
+
+        .mission-quote::before,
+        .mission-quote::after {
+            content: '"';
+            font-size: 120px;
+            color: rgba(201, 168, 76, .15);
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            line-height: 1;
+        }
+
+        .mission-quote::before {
+            top: -20px;
+            left: -10px
+        }
+
+        .mission-quote::after {
+            content: '"';
+            bottom: -60px;
+            right: -10px
+        }
+
+        .mission-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 72px;
+        }
+
+        .pillar {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(201, 168, 76, .1);
+            padding: 40px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: background .3s;
+        }
+
+        .pillar:hover {
+            background: rgba(201, 168, 76, .06)
+        }
+
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform .4s;
+        }
+
+        .pillar:hover::before {
+            transform: scaleX(1)
+        }
+
+        .pillar-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            color: rgba(201, 168, 76, .08);
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .pillar h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .pillar p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, .5);
+            line-height: 1.7
+        }
+
+        /* ===== ACTIVITIES SECTION ===== */
+        .activities {
+            background: var(--parchment);
+            padding: 100px 48px
+        }
+
+        .activities-inner {
+            max-width: 1200px;
+            margin: 0 auto
+        }
+
+        .activities-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: end;
+            margin-bottom: 72px;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(0, 0, 0, .08);
+            border: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .activity-card {
+            background: var(--cream);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: background .3s, transform .3s;
+        }
+
+        .activity-card:hover {
+            background: #fff;
+            transform: translateY(-4px);
+            z-index: 2;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .08)
+        }
+
+        .activity-icon {
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid var(--gold);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 24px;
+            transition: background .3s;
+        }
+
+        .activity-card:hover .activity-icon {
+            background: var(--gold)
+        }
+
+        .activity-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 12px;
+        }
+
+        .activity-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7
+        }
+
+        .activity-card .card-num {
+            position: absolute;
+            top: 32px;
+            right: 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(0, 0, 0, .04);
+            line-height: 1;
+        }
+
+        /* ===== HISTORY TIMELINE ===== */
+        .history {
+            background: var(--forest);
+            padding: 100px 48px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .history::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: rgba(201, 168, 76, .2);
+            transform: translateX(-50%);
+        }
+
+        .history-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2
+        }
+
+        .history .section-label,
+        .history .section-title {
+            color: #fff
+        }
+
+        .history .section-title em {
+            color: var(--gold)
+        }
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 72px
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 64px
+        }
+
+        .tl-item {
+            display: grid;
+            grid-template-columns: 1fr 48px 1fr;
+            gap: 0;
+            margin-bottom: 48px;
+            align-items: start;
+        }
+
+        .tl-item:nth-child(even) .tl-content {
+            grid-column: 3
+        }
+
+        .tl-item:nth-child(even) .tl-empty {
+            grid-column: 1
+        }
+
+        .tl-content {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(201, 168, 76, .15);
+            border-radius: 4px;
+            padding: 28px 32px;
+            position: relative;
+            transition: background .3s;
+        }
+
+        .tl-content:hover {
+            background: rgba(201, 168, 76, .08)
+        }
+
+        .tl-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .tl-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .tl-content p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .55);
+            line-height: 1.7
+        }
+
+        .tl-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--forest);
+            margin: 32px auto 0;
+            box-shadow: 0 0 0 4px rgba(201, 168, 76, .2);
+            grid-column: 2;
+        }
+
+        .tl-empty {
+            grid-column: 1
+        }
+
+        .tl-item:nth-child(odd) .tl-content {
+            grid-column: 1
+        }
+
+        .tl-item:nth-child(odd) .tl-empty {
+            grid-column: 3
+        }
+
+        /* ===== LEADERSHIP SECTION ===== */
+        .leadership {
+            background: var(--cream);
+            padding: 100px 48px
+        }
+
+        .leadership-inner {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        .leadership-header {
+            text-align: center;
+            margin-bottom: 72px
+        }
+
+        .leader-showcase {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 0;
+            background: var(--forest);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, .2);
+        }
+
+        .leader-photo-col {
+            background: linear-gradient(160deg, #1a3d2b, #0d2b1a);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leader-photo-col::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 30%, rgba(74, 155, 106, .15), transparent);
+        }
+
+        .leader-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--forest-light), var(--forest));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            color: rgba(201, 168, 76, .4);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 0 8px rgba(201, 168, 76, .1), 0 20px 60px rgba(0, 0, 0, .4);
+        }
+
+        .leader-title-badge {
+            margin-top: 24px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .leader-title-badge .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .leader-title-badge .role {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .leader-info-col {
+            padding: 60px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .leader-elected {
+            display: inline-block;
+            background: rgba(201, 168, 76, .1);
+            border: 1px solid rgba(201, 168, 76, .3);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .leader-info-col h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #fff;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 32px;
+        }
+
+        .leaders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 36px
+        }
+
+        .leader-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 4px;
+            transition: background .3s;
+        }
+
+        .leader-item:hover {
+            background: rgba(201, 168, 76, .08)
+        }
+
+        .leader-initials {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: rgba(201, 168, 76, .15);
+            border: 1px solid rgba(201, 168, 76, .3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .leader-name-role .n {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 500;
+            font-family: 'Cormorant Garamond', serif
+        }
+
+        .leader-name-role .r {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .5);
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .structure-note {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .4);
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            padding-top: 24px;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery {
+            background: var(--parchment);
+            padding: 100px 48px
+        }
+
+        .gallery-inner {
+            max-width: 1200px;
+            margin: 0 auto
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 56px
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 220px 220px;
+            gap: 4px;
+        }
+
+        .g-cell {
+            background: var(--forest);
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+        }
+
+        .g-cell:first-child {
+            grid-row: 1/3
+        }
+
+        .g-cell-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            transition: transform .5s cubic-bezier(.23, 1, .32, 1);
+            position: relative;
+        }
+
+        .g-cell:hover .g-cell-inner {
+            transform: scale(1.06)
+        }
+
+        .g-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent);
+            opacity: 0;
+            transition: opacity .3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+        }
+
+        .g-cell:hover .g-overlay {
+            opacity: 1
+        }
+
+        .g-overlay span {
+            color: #fff;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .g-bg-1 {
+            background: linear-gradient(135deg, #0d2b1a 0%, #1a5c35 100%)
+        }
+
+        .g-bg-2 {
+            background: linear-gradient(135deg, #1a3d2b 0%, #2d6b47 100%)
+        }
+
+        .g-bg-3 {
+            background: linear-gradient(135deg, #0a1f12 0%, #1a4a2e 100%)
+        }
+
+        .g-bg-4 {
+            background: linear-gradient(135deg, #122e1e 0%, #3d7a55 100%)
+        }
+
+        .g-bg-5 {
+            background: linear-gradient(135deg, #0d2b1a 0%, #2d5a3d 100%)
+        }
+
+        .g-icon {
+            font-size: 48px;
+            opacity: .3
+        }
+
+        /* ===== CONTACT / FOOTER ===== */
+        .contact {
+            background: var(--forest);
+            padding: 100px 48px 0
+        }
+
+        .contact-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding-bottom: 80px;
+        }
+
+        .contact-left .section-title {
+            color: #fff
+        }
+
+        .contact-left .section-title em {
+            color: var(--gold)
+        }
+
+        .contact-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: rgba(255, 255, 255, .6);
+            line-height: 1.8;
+            margin: 24px 0 40px;
+            font-style: italic;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border: 1px solid rgba(201, 168, 76, .3);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .contact-item-text .lbl {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .4)
+        }
+
+        .contact-item-text .val {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 500;
+            margin-top: 2px
+        }
+
+        .social-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: rgba(255, 255, 255, .7);
+            padding: 10px 20px;
+            border-radius: 2px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: none;
+            transition: background .3s, color .3s;
+            font-family: 'Karla', sans-serif;
+        }
+
+        .social-btn:hover {
+            background: rgba(201, 168, 76, .15);
+            color: var(--gold);
+            border-color: rgba(201, 168, 76, .3)
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 2px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Karla', sans-serif;
+            outline: none;
+            transition: border-color .3s;
+            resize: none;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, .3)
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: rgba(201, 168, 76, .5)
+        }
+
+        .contact-form textarea {
+            height: 120px
+        }
+
+        .contact-form button {
+            background: var(--gold);
+            color: var(--forest);
+            border: none;
+            padding: 15px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: none;
+            transition: background .3s, transform .2s;
+            font-family: 'Karla', sans-serif;
+        }
+
+        .contact-form button:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px)
+        }
+
+        /* Footer bottom bar */
+        .footer-bar {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bar p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .3);
+            letter-spacing: .5px
+        }
+
+        .footer-bar .footer-links {
+            display: flex;
+            gap: 24px
+        }
+
+        .footer-bar .footer-links a {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .3);
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color .3s;
+        }
+
+        .footer-bar .footer-links a:hover {
+            color: var(--gold)
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity .8s cubic-bezier(.23, 1, .32, 1), transform .8s cubic-bezier(.23, 1, .32, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .reveal-delay-1 {
+            transition-delay: .1s
+        }
+
+        .reveal-delay-2 {
+            transition-delay: .2s
+        }
+
+        .reveal-delay-3 {
+            transition-delay: .3s
+        }
+
+        .reveal-delay-4 {
+            transition-delay: .4s
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 600;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(201, 168, 76, .4);
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .4s, transform .4s, background .2s;
+            pointer-events: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto
+        }
+
+        .back-to-top:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px)
+        }
+
+        .back-to-top svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: var(--forest);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px) {
+
+            .about-inner,
+            .activities-header,
+            .contact-inner,
+            .leader-showcase {
+                grid-template-columns: 1fr
+            }
+
+            .mission-pillars {
+                grid-template-columns: 1fr
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: auto
+            }
+
+            .g-cell:first-child {
+                grid-row: auto
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .hero h1 {
+                font-size: 44px
+            }
+
+            .tl-item {
+                grid-template-columns: 1fr 32px
+            }
+
+            .tl-item:nth-child(even) .tl-content,
+            .tl-item:nth-child(odd) .tl-content {
+                grid-column: 1
+            }
+
+            .tl-dot {
+                grid-column: 2
+            }
+
+            .tl-empty {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+        <a class="nav-logo" href="#home">
+            <div class="logo-emblem">ANSS</div>
+            <div class="logo-name">
+                <strong>Assam Nepali</strong>
+                Sahitya Sabha
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#activities">Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact
+            Us</button>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">Est. 1993 &nbsp;·&nbsp; Northeast India's Apex Literary Body</p>
+            <h1>
+                Assam Nepali<br>
+                <em>Sahitya Sabha</em>
+            </h1>
+            <p class="hero-subtitle">Celebrating the richness of Nepali language, literature & culture across the
+                heartland of Assam since 1993</p>
+            <div class="hero-actions">
+                <button class="btn-gold"
+                    onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Discover Our
+                    Story</button>
+                <button class="btn-ghost"
+                    onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In
+                    Touch</button>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section about" id="about">
+        <div class="about-inner">
+            <div class="about-visual reveal">
+                <div class="about-img-frame">
+                    <div class="about-img-inner">
+                        <div class="big-initial">A</div>
+                        <p>Organization Photo</p>
+                    </div>
+                </div>
+                <div class="about-year-badge">
+                    <span class="yr">1993</span>
+                    <span class="est">Est.</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <p class="section-label reveal">About the Organization</p>
+                <h2 class="section-title reveal reveal-delay-1">A Legacy of<br><em>Language & Culture</em></h2>
+                <div style="height:1px;background:var(--gold);width:60px;margin:24px 0" class="reveal reveal-delay-2">
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <p>The <strong>Assam Nepali Sahitya Sabha (ANSS)</strong> is the apex literary organization for
+                        Nepali speakers in Northeast India. Founded with a vision to preserve and promote the Nepali
+                        language, it has grown into a powerful cultural force over three decades.</p>
+                    <p>Established to organize cultural festivals, publish literary works, and nurture the next
+                        generation of writers, ANSS recently marked its <strong>Golden Jubilee in late 2024</strong> — a
+                        celebration of 31 years of cultural excellence.</p>
+                </div>
+                <div class="about-meta reveal reveal-delay-3">
+                    <div class="meta-item">
+                        <div class="num">31+</div>
+                        <div class="lbl">Years of Service</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="num">1993</div>
+                        <div class="lbl">Year Founded</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="num">Assam</div>
+                        <div class="lbl">Base of Operations</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="num">NE India</div>
+                        <div class="lbl">Region Covered</div>
+                    </div>
+                </div>
+                <button class="btn-gold reveal reveal-delay-4"
+                    onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})">Explore Our
+                    History</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MISSION ===== -->
+    <section class="mission">
+        <div class="mission-inner">
+            <p class="section-label reveal">Our Purpose</p>
+            <h2 class="section-title reveal reveal-delay-1">Our <em>Mission</em></h2>
+            <p class="mission-quote reveal reveal-delay-2">
+                To promote Nepali language and literature, organize literary events, and contribute to the region's
+                cultural fabric — bridging communities through the power of words.
+            </p>
+            <div class="mission-pillars reveal reveal-delay-3">
+                <div class="pillar">
+                    <div class="pillar-num">01</div>
+                    <h3>Promote Language</h3>
+                    <p>Championing the Nepali language as a living, vital medium of expression across Northeast India
+                        and beyond.</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-num">02</div>
+                    <h3>Celebrate Culture</h3>
+                    <p>Organizing festivals, literary events, and cultural gatherings that keep the Nepali cultural
+                        heritage alive.</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-num">03</div>
+                    <h3>Nurture Writers</h3>
+                    <p>Identifying and mentoring emerging Nepali writers, providing platforms to publish and share their
+                        voices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACTIVITIES ===== -->
+    <section class="activities" id="activities">
+        <div class="activities-inner">
+            <div class="activities-header">
+                <div>
+                    <p class="section-label reveal">What We Do</p>
+                    <h2 class="section-title reveal reveal-delay-1">Our Core<br><em>Activities</em></h2>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <p
+                        style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#666;line-height:1.8;font-style:italic">
+                        Through a rich calendar of events, publications, and programs, ANSS keeps Nepali literary
+                        culture thriving across the region.</p>
+                </div>
+            </div>
+            <div class="activities-grid reveal">
+                <div class="activity-card">
+                    <div class="activity-icon">🎓</div>
+                    <div class="card-num">01</div>
+                    <h3>Conferences & Workshops</h3>
+                    <p>Hosting regular academic and creative conferences that bring together writers, scholars, and
+                        enthusiasts of Nepali literature.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">📖</div>
+                    <div class="card-num">02</div>
+                    <h3>Publishes Journals</h3>
+                    <p>Publishing literary journals, anthologies, and collections that document and celebrate
+                        contemporary and classical Nepali writing.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">✍️</div>
+                    <div class="card-num">03</div>
+                    <h3>Promotes Young Writers</h3>
+                    <p>Running mentorship programs, writing competitions, and platforms to identify and elevate the next
+                        generation of Nepali literary voices.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">🎭</div>
+                    <div class="card-num">04</div>
+                    <h3>Cultural Festivals</h3>
+                    <p>Organizing vibrant cultural festivals that celebrate Nepali music, poetry, drama, and folk
+                        traditions across communities in Assam.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">🏛️</div>
+                    <div class="card-num">05</div>
+                    <h3>Milestone Celebrations</h3>
+                    <p>Commemorating landmark achievements — including the historic Golden Jubilee in 2024 — that mark
+                        the Sabha's journey and impact.</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">🌐</div>
+                    <div class="card-num">06</div>
+                    <h3>Community Outreach</h3>
+                    <p>Building bridges between Nepali-speaking communities across districts through branch networks,
+                        collaborations, and shared cultural goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HISTORY TIMELINE ===== -->
+    <section class="history" id="history">
+        <div class="history-inner">
+            <div class="history-header">
+                <p class="section-label" style="justify-content:center"><span
+                        style="width:32px;height:1px;background:var(--leaf);display:block"></span>Our Journey</p>
+                <h2 class="section-title reveal">Three Decades of<br><em>Literary Excellence</em></h2>
+            </div>
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-content">
+                        <div class="tl-year">1993</div>
+                        <h3>Foundation</h3>
+                        <p>Assam Nepali Sahitya Sabha was founded on August 19, 1993 in Hawaipur, Karbi Anglong, Assam —
+                            marking the birth of the apex Nepali literary body in Northeast India.</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-empty"></div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-empty"></div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-content">
+                        <div class="tl-year">2000s</div>
+                        <h3>Growth & Expansion</h3>
+                        <p>Established district committees and branch networks across Assam, growing into a robust
+                            organization with representation in multiple regions of the state.</p>
+                    </div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-content">
+                        <div class="tl-year">2010s</div>
+                        <h3>Publications & Recognition</h3>
+                        <p>Launched literary journals and anthologies, gaining recognition as the foremost authority on
+                            Nepali literature and cultural affairs in Northeast India.</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-empty"></div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-empty"></div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-content">
+                        <div class="tl-year">2024</div>
+                        <h3>Golden Jubilee</h3>
+                        <p>Celebrated 31 years of literary and cultural service with the historic Golden Jubilee
+                            celebrations — a momentous milestone marking over three decades of impact.</p>
+                    </div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-content">
+                        <div class="tl-year">2025</div>
+                        <h3>New Leadership</h3>
+                        <p>New leadership elected in February 2025 to carry forward the Sabha's socio-cultural mission
+                            into the next chapter of its remarkable journey.</p>
+                    </div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-empty"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEADERSHIP ===== -->
+    <section class="leadership" id="leadership">
+        <div class="leadership-inner">
+            <div class="leadership-header">
+                <p class="section-label" style="justify-content:center"><span
+                        style="width:32px;height:1px;background:var(--leaf);display:block"></span>Current Leadership</p>
+                <h2 class="section-title reveal">Elected <em>February 2025</em></h2>
+                <p style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#666;font-style:italic;margin-top:12px"
+                    class="reveal reveal-delay-1">Guiding the Sabha with vision, scholarship, and cultural dedication
+                </p>
+            </div>
+            <div class="leader-showcase reveal reveal-delay-2">
+                <div class="leader-photo-col">
+                    <div class="leader-avatar">CS</div>
+                    <div class="leader-title-badge">
+                        <div class="name">Dr. Chintamani Sharma</div>
+                        <div class="role">President</div>
+                    </div>
+                </div>
+                <div class="leader-info-col">
+                    <span class="leader-elected">Newly Elected — February 2025</span>
+                    <h2>Steering the Sabha<br>into a New Era</h2>
+                    <div class="leaders-list">
+                        <div class="leader-item">
+                            <div class="leader-initials">CS</div>
+                            <div class="leader-name-role">
+                                <div class="n">Dr. Chintamani Sharma</div>
+                                <div class="r">President</div>
+                            </div>
+                        </div>
+                        <div class="leader-item">
+                            <div class="leader-initials">ID</div>
+                            <div class="leader-name-role">
+                                <div class="n">Dr. Induprabha Devi</div>
+                                <div class="r">Executive President</div>
+                            </div>
+                        </div>
+                        <div class="leader-item">
+                            <div class="leader-initials">TS</div>
+                            <div class="leader-name-role">
+                                <div class="n">Tilak Sharma</div>
+                                <div class="r">General Secretary</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="structure-note">The Sabha operates through district committees and numerous branches
+                        across Assam, ensuring Nepali cultural representation at every level.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-inner">
+            <div class="gallery-header">
+                <p class="section-label" style="justify-content:center"><span
+                        style="width:32px;height:1px;background:var(--leaf);display:block"></span>Gallery</p>
+                <h2 class="section-title reveal">Moments of<br><em>Culture & Community</em></h2>
+            </div>
+            <div class="gallery-grid reveal">
+                <div class="g-cell">
+                    <div class="g-cell-inner g-bg-1">
+                        <span class="g-icon">📚</span>
+                        <div class="g-overlay"><span>Literary Events</span></div>
+                    </div>
+                </div>
+                <div class="g-cell">
+                    <div class="g-cell-inner g-bg-2">
+                        <span class="g-icon">🎭</span>
+                        <div class="g-overlay"><span>Cultural Festivals</span></div>
+                    </div>
+                </div>
+                <div class="g-cell">
+                    <div class="g-cell-inner g-bg-3">
+                        <span class="g-icon">✍️</span>
+                        <div class="g-overlay"><span>Writing Workshops</span></div>
+                    </div>
+                </div>
+                <div class="g-cell">
+                    <div class="g-cell-inner g-bg-4">
+                        <span class="g-icon">🏆</span>
+                        <div class="g-overlay"><span>Golden Jubilee 2024</span></div>
+                    </div>
+                </div>
+                <div class="g-cell">
+                    <div class="g-cell-inner g-bg-5">
+                        <span class="g-icon">🤝</span>
+                        <div class="g-overlay"><span>Community Gatherings</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="contact-inner">
+            <div class="contact-left">
+                <p class="section-label reveal" style="color:rgba(255,255,255,.5)"><span
+                        style="background:rgba(255,255,255,.2)"></span>Get In Touch</p>
+                <h2 class="section-title reveal reveal-delay-1" style="color:#fff">Connect With <em
+                        style="color:var(--gold)">Us</em></h2>
+                <p class="contact-desc reveal reveal-delay-2">Whether you're a writer, cultural enthusiast, or community
+                    member — we'd love to hear from you. Join our growing family of Nepali literary voices.</p>
+                <div class="contact-details reveal reveal-delay-3">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div class="contact-item-text">
+                            <div class="lbl">Phone</div>
+                            <div class="val">9854056213 &nbsp;|&nbsp; 7002561613</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-text">
+                            <div class="lbl">Founded In</div>
+                            <div class="val">Hawaipur, Karbi Anglong, Assam</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🗓️</div>
+                        <div class="contact-item-text">
+                            <div class="lbl">Established</div>
+                            <div class="val">August 19, 1993</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-row reveal reveal-delay-4">
+                    <button class="social-btn">✉️ &nbsp;Email Us</button>
+                    <button class="social-btn">f &nbsp;Facebook</button>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <form class="contact-form" onsubmit="return false">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Your Email" />
+                    <input type="text" placeholder="Subject" />
+                    <textarea placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bar">
+            <p>© 2025 Assam Nepali Sahitya Sabha. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">History</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact</a>
+            </div>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic">जयतु भाषा जननी</p>
+        </div>
+    </section>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+        <svg viewBox="0 0 24 24">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 60) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) backToTop.classList.add('visible');
+            else backToTop.classList.remove('visible');
+        });
+
+        // Bokeh particles
+        const bokeh = document.getElementById('bokeh');
+        if (bokeh) {
+            for (let i = 0; i < 18; i++) {
+                const s = document.createElement('span');
+                const sz = Math.random() * 160 + 60;
+                s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;animation-duration:${Math.random() * 15 + 12}s;animation-delay:${Math.random() * -20}s;`;
+                bokeh.appendChild(s);
+            }
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target) }
+            });
+        }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Nav active state
+        const sections = ['home', 'about', 'activities', 'history', 'gallery', 'leadership', 'contact'];
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let cur = 'home';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+            });
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + cur) a.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
